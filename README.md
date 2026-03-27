@@ -1,18 +1,80 @@
-# gatling_ecommerce
+# Gatling E-Commerce
 
-A new Flutter project.
+A Flutter mobile app for [ecomm.gatling.io](https://ecomm.gatling.io), built with Clean Architecture and BLoC state management.
+
+## Features
+
+- **Home** - Hero banner, featured products grid
+- **Catalog** - Paginated product listing with search
+- **Product Detail** - Full product view with add-to-cart
+- **Cart** - Quantity controls, swipe-to-delete, checkout
+- **Auth** - Session-based login with JWT tokens
+
+## Architecture
+
+```
+lib/
+├── core/
+│   ├── constants/      # API URLs, app config
+│   ├── di/             # GetIt dependency injection
+│   ├── error/          # Exceptions & failure types
+│   ├── network/        # Dio client, interceptors, session manager
+│   ├── router/         # go_router with bottom nav shell
+│   └── theme/          # Material 3 theme & colors
+├── features/
+│   ├── auth/           # Login flow
+│   ├── cart/           # Cart management
+│   ├── catalog/        # Product listing & search
+│   ├── home/           # Home page & hero banner
+│   ├── product_detail/ # Single product view
+│   └── shared/         # Reusable widgets
+├── app.dart
+└── main.dart
+```
+
+Each feature follows **Clean Architecture** layers:
+- `data/` - Datasources, models, repository implementations
+- `domain/` - Entities, repository interfaces
+- `presentation/` - BLoC, pages, widgets
+
+## Tech Stack
+
+| Layer | Library |
+|---|---|
+| State management | flutter_bloc |
+| Routing | go_router |
+| Networking | dio |
+| DI | get_it |
+| Images | cached_network_image |
+| Secure storage | flutter_secure_storage |
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+```bash
+# Install dependencies
+flutter pub get
 
-A few resources to get you started if this is your first Flutter project:
+# Run on Chrome
+flutter run -d chrome
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+# Run on iOS (requires Xcode)
+flutter run -d ios
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# flutter-gatling-ecom
+# Analyze
+flutter analyze
+
+# Test
+flutter test
+```
+
+## API
+
+Connects to `https://api-ecomm.gatling.io` with session-based auth and JWT tokens.
+
+## Roadmap
+
+- [x] Phase 1 - Foundation (theme, networking, DI, auth)
+- [x] Phase 2 - Core Commerce (home, catalog, product detail, cart)
+- [ ] Phase 3 - Checkout & Orders
+- [ ] Phase 4 - Polish (animations, offline, accessibility)
+- [ ] Phase 5 - Launch (CI/CD, store submission)
